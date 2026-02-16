@@ -1,0 +1,37 @@
+.education-hero .carousel-caption {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 1rem 1.2rem;
+    border-radius: 6px;
+    bottom: 20%;
+}
+
+.education-hero img {
+    margin-top: 55px;
+    height: 55vh;
+    object-fit: cover;
+}
+
+.section-title {
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.icon-placeholder {
+    font-size: 2.2rem;
+    background: #f1f7fb;
+    width: 64px;
+    height: 64px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.approach-box {
+    background: #f8fbfd;
+    padding: 1rem;
+    border-radius: 6px;
+    border-left: 4px solid #ffc107;
+    font-weight: 600;
+}

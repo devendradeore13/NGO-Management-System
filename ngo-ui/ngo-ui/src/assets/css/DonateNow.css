@@ -1,0 +1,43 @@
+.dropdown-toggle-custom {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    border-radius: 30px;
+    padding: 12px 16px;
+    border: 1px solid #ccc;
+    background: #f9f9f9;
+    color: #333;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+.dropdown-toggle::after {
+    margin-left: auto;
+    color: #666;
+}
+
+.amount-menu {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.amount-menu-header {
+    background: #676767;
+    color: #fff;
+    padding: 10px 14px;
+    font-weight: 600;
+}
+
+.amount-menu .dropdown-item {
+    padding: 10px 14px;
+    color: #333;
+}
+
+.amount-menu .dropdown-item:hover,
+.amount-menu .dropdown-item.active {
+    background: #efefef;
+    color: #000;
+}

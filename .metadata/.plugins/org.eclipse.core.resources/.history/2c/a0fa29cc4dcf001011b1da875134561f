@@ -1,0 +1,80 @@
+package com.ngo.controller;
+
+import com.ngo.service.CampaignService;
+import com.ngo.service.DonationService;
+import com.ngo.service.HelpdeskService;
+import com.ngo.service.VolunteerService;
+import com.ngo.repository.UserRepository;
+import com.ngo.entity.User;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import java.util.Map;
+
+@RestController
+@CrossOrigin(origins = "*")
+@RequestMapping("/api/admin")
+public class AdminController {
+
+    private final VolunteerService volunteerService;
+    private final DonationService donationService;
+    private final HelpdeskService helpdeskService;
+    private final CampaignService campaignService;
+    private final UserRepository userRepository;
+
+    public AdminController(
+            VolunteerService volunteerService,
+            DonationService donationService,
+            HelpdeskService helpdeskService,
+            CampaignService campaignService,
+            UserRepository userRepository) {
+
+        this.volunteerService = volunteerService;
+        this.donationService = donationService;
+        this.helpdeskService = helpdeskService;
+        this.campaignService = campaignService;
+        this.userRepository = userRepository;
+    }
+
+    // ================== USERS: FETCH ALL ==================
+    @GetMapping("/getAllUserData")
+    public ResponseEntity<?> getAllUserData() {
+        return ResponseEntity.ok(userRepository.findAll());
+    }
+
+    // ================== USERS: DELETE ==================
+    @DeleteMapping("/deleteUser/{id}")
+    public ResponseEntity<?> deleteUser(@PathVariable Long id) {
+        if (!userRepository.existsById(id)) {
+            return ResponseEntity.notFound().build();
+        }
+        
+        userRepository.deleteById(id);
+        return ResponseEntity.ok(Map.of("message", "User deleted successfully"));
+    }
+
+    // ================== USERS: UPDATE (username + email only) ==================
+    @PutMapping("/updateUser/{id}")
+    public ResponseEntity<?> updateUser(
+            @PathVariable Long id, 
+            @RequestBody Map<String, Object> body) {
+
+        return userRepository.findById(id).map(user -> {
+
+            if (body.containsKey("username")) {
+                user.setUsername(body.get("username").toString());
+            }
+
+            if (body.containsKey("email")) {
+                user.setEmail(body.get("email").toString());
+            }
+
+            // ❌ DO NOT update password here
+            // ❌ DO NOT update address, phone, etc.
+
+            userRepository.save(user);
+            return ResponseEntity.ok(user);
+
+        }).orElse(ResponseEntity.notFound().build());
+    }
+}

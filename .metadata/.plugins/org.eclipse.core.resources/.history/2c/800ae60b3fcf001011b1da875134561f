@@ -1,0 +1,125 @@
+package com.ngo.controller;
+
+import com.ngo.entity.Campaign;
+import com.ngo.entity.Donation;
+import com.ngo.entity.HelpdeskMessage;
+import com.ngo.entity.User;
+import com.ngo.entity.VolunteerApplication;
+import com.ngo.service.CampaignService;
+import com.ngo.service.DonationService;
+import com.ngo.service.HelpdeskService;
+import com.ngo.service.UserService;
+import com.ngo.service.VolunteerService;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/admin")
+@CrossOrigin(origins = "*")
+public class AdminController {
+
+    @Autowired
+    private DonationService donationService;
+
+    @Autowired
+    private VolunteerService volunteerService;
+
+    @Autowired
+    private CampaignService campaignService;
+
+    @Autowired
+    private HelpdeskService helpdeskService;
+
+    @Autowired
+    private UserService userService;
+
+    // ============================
+    //      DONATIONS
+    // ============================
+
+    @GetMapping("/donations")
+    public ResponseEntity<List<Donation>> getAllDonations() {
+        return ResponseEntity.ok(donationService.getAllDonations());
+    }
+
+    @DeleteMapping("/donations/{id}")
+    public ResponseEntity<?> deleteDonation(@PathVariable Long id) {
+        donationService.deleteDonation(id);
+        return ResponseEntity.ok("Donation deleted");
+    }
+
+    // ============================
+    //      VOLUNTEERS
+    // ============================
+
+    @GetMapping("/volunteers")
+    public ResponseEntity<List<VolunteerApplication>> getAllVolunteers() {
+        return ResponseEntity.ok(volunteerService.getAllApplications());
+    }
+
+    @PostMapping("/volunteers/approve/{id}")
+    public ResponseEntity<?> approveVolunteer(@PathVariable Long id) {
+        volunteerService.approveVolunteer(id);
+        return ResponseEntity.ok("Volunteer approved");
+    }
+
+    @DeleteMapping("/volunteers/{id}")
+    public ResponseEntity<?> deleteVolunteer(@PathVariable Long id) {
+        volunteerService.deleteVolunteer(id);
+        return ResponseEntity.ok("Volunteer deleted");
+    }
+
+    // ============================
+    //      CAMPAIGNS
+    // ============================
+
+    @GetMapping("/campaigns")
+    public ResponseEntity<List<Campaign>> getAllCampaigns() {
+        return ResponseEntity.ok(campaignService.getAllCampaigns());
+    }
+
+    @PostMapping("/campaigns")
+    public ResponseEntity<Campaign> createCampaign(@RequestBody Campaign campaign) {
+        return ResponseEntity.ok(campaignService.createCampaign(campaign));
+    }
+
+    @DeleteMapping("/campaigns/{id}")
+    public ResponseEntity<?> deleteCampaign(@PathVariable Long id) {
+        campaignService.deleteCampaign(id);
+        return ResponseEntity.ok("Campaign deleted");
+    }
+
+    // ============================
+    //      HELPDESK
+    // ============================
+
+    @GetMapping("/helpdesk")
+    public ResponseEntity<List<HelpdeskMessage>> getAllHelpdeskMessages() {
+        return ResponseEntity.ok(helpdeskService.getAllMessages());
+    }
+
+    @DeleteMapping("/helpdesk/{id}")
+    public ResponseEntity<?> deleteHelpdeskMsg(@PathVariable Long id) {
+        helpdeskService.deleteMessage(id);
+        return ResponseEntity.ok("Message deleted");
+    }
+
+    // ============================
+    //      USERS
+    // ============================
+
+    @GetMapping("/users")
+    public ResponseEntity<List<User>> getAllUsers() {
+        return ResponseEntity.ok(userService.getAllUsers());
+    }
+
+    @DeleteMapping("/users/{id}")
+    public ResponseEntity<?> deleteUser(@PathVariable Long id) {
+        userService.deleteUser(id);
+        return ResponseEntity.ok("User deleted");
+    }
+}

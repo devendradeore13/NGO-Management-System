@@ -1,0 +1,28 @@
+.nav-link {
+    font-weight: 600;
+    font-size: 15px;
+    margin: 0 12px;
+    color: #444 !important;
+    text-transform: uppercase;
+}
+
+.nav-link:hover {
+    color: #28a745 !important;
+}
+
+.nav-link[role="button"] {
+    cursor: pointer;
+}
+
+.navbar-brand {
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+body {
+    padding-bottom: 577px;
+}
+
+.hero-img {
+    margin-top: 50px;
+}

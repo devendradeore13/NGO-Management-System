@@ -1,0 +1,48 @@
+.footer {
+    background: #4b4b4b;
+}
+
+.footer-title {
+    font-weight: 600;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #979797;
+    padding-bottom: 0px;
+}
+
+.footer-link {
+    color: #d1d1d1;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.footer-link:hover {
+    color: white;
+}
+
+.footer-divider {
+    border-top: 1px solid #b5b5b5;
+    margin-top: 25px;
+}
+
+.social-icon {
+    font-size: 22px;
+    margin-left: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.social-icon:hover {
+    color: #98f57a;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+#root {
+    min-height: 100vh;
+}

@@ -1,0 +1,39 @@
+/* 🌿 FormStyles.css — common styling for login/signup/donate */
+
+.form-page {
+  background-color: #f5f5f5; /* Light grey background */
+  min-height: 100vh; /* Make it cover full screen height */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0;
+}
+
+.form-card {
+  background-color: #ffffff; /* White inner card */
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.form-card h3 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+.btn-primary,
+.btn-danger,
+.btn-success {
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover,
+.btn-danger:hover,
+.btn-success:hover {
+  transform: scale(1.03);
+  opacity: 0.9;
+}
